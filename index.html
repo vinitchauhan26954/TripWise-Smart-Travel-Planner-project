@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TripWise — discover destinations, explore attractions, check weather and plan your next trip.">
+  <title>TripWise — Plan smarter. Travel better.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="TripWise home"><span class="brand-mark">✦</span> TripWise</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#discover">Discover</a><a href="#planner">My planner</a><a href="#compare">Compare</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle colour theme" title="Toggle theme">◐</button>
+      <a class="nav-cta" href="#planner">Plan a trip <span>↗</span></a>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT ADVENTURE STARTS HERE</p>
+        <h1>Find your place.<br><em>Make it a journey.</em></h1>
+        <p class="hero-description">Discover places worth exploring, check the weather, and bring your travel ideas together in one simple planner.</p>
+        <form id="search-form" class="search-box" autocomplete="off">
+          <span class="search-icon">⌕</span>
+          <label class="sr-only" for="destination-input">Search a city, town or village</label>
+          <input id="destination-input" type="search" placeholder="Search a city, town or village…" required>
+          <button type="submit" id="search-button">Explore <span>→</span></button>
+          <div id="suggestions" class="suggestions" role="listbox" aria-label="Destination suggestions" hidden></div>
+        </form>
+        <div class="hero-meta"><span>◎ Real places</span><span>☼ Live weather</span><span>⌖ Easy planning</span></div>
+      </div>
+      <div class="hero-visual">
+        <img id="hero-image" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85" alt="Scenic mountain lake">
+        <div class="image-shade"></div>
+        <div class="hero-image-label"><span class="live-dot"></span><div><small>YOUR DESTINATION</small><strong id="hero-caption">Somewhere beautiful</strong></div></div>
+        <a class="google-image-link" id="hero-google-images" href="https://www.google.com/imghp" target="_blank" rel="noopener noreferrer">Find more photos <span>↗</span></a>
+        <div class="floating-note"><span class="note-icon">✧</span><div><strong>Travel curious</strong><small>Go beyond the usual</small></div></div>
+      </div>
+    </section>
+
+    <section class="section discover-section" id="discover">
+      <div class="section-heading">
+        <div><p class="eyebrow">EXPLORE THE AREA</p><h2 id="destination-title">Where would you like to go?</h2><p class="section-subtitle" id="destination-subtitle">Search a destination to see nearby places and local conditions.</p></div>
+        <span class="result-pill" id="result-count">Waiting for a destination</span>
+      </div>
+      <div class="destination-layout">
+        <div class="places-column">
+          <div class="section-toolbar"><h3>Places to explore</h3><span id="places-status">Your discoveries will appear here</span></div>
+          <div class="places-grid" id="places-grid">
+            <div class="empty-state"><span>⌖</span><h3>Your map is waiting</h3><p>Search a destination above to discover attractions, parks, museums and interesting nearby places.</p></div>
+          </div>
+        </div>
+        <aside class="side-column">
+          <article class="info-card weather-card">
+            <div class="card-top"><div><p class="eyebrow">LOCAL CONDITIONS</p><h3>Weather now</h3></div><span class="weather-symbol">☀</span></div>
+            <div id="weather-content" class="weather-content"><p class="muted">Search a destination to view its weather forecast.</p></div>
+          </article>
+          <article class="info-card quick-card">
+            <p class="eyebrow">TRAVEL SNAPSHOT</p><h3>Destination details</h3>
+            <div id="destination-details" class="detail-list"><p class="muted">Your selected destination details will show here.</p></div>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section planner-section" id="planner">
+      <div class="section-heading"><div><p class="eyebrow">MAKE IT HAPPEN</p><h2>Your trip, in one place.</h2><p class="section-subtitle">Save a destination, estimate your budget and keep your plans together.</p></div></div>
+      <div class="planner-grid">
+        <form id="planner-form" class="panel planner-form">
+          <h3>Add to your planner</h3>
+          <label>Trip name<input id="trip-name" type="text" placeholder="e.g. Weekend in Jaipur" required></label>
+          <label>Destination<input id="trip-destination" type="text" placeholder="City, town or village" required></label>
+          <div class="form-row"><label>Start date<input id="trip-start" type="date"></label><label>End date<input id="trip-end" type="date"></label></div>
+          <div class="form-row"><label>Budget amount<input id="trip-budget" type="number" min="0" step="1" placeholder="15000"></label><label>Currency<select id="trip-currency"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option><option>AED</option><option>JPY</option></select></label></div>
+          <button class="primary-btn" type="submit">Save trip <span>→</span></button>
+        </form>
+        <div class="panel saved-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h3>Saved trips</h3></div><span class="saved-count" id="saved-count">0 saved</span></div><div id="saved-trips" class="saved-trips"><div class="empty-small">No trips saved yet. Add your first plan.</div></div></div>
+      </div>
+      <div class="budget-panel panel">
+        <div><p class="eyebrow">CURRENCY CONVERTER</p><h3>Quick budget conversion</h3><p class="muted">Indicative exchange rates from Frankfurter. Rates may not include bank fees.</p></div>
+        <form id="currency-form" class="currency-form"><label>Amount<input id="currency-amount" type="number" min="0" step="any" value="1000"></label><label>From<select id="currency-from"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option><option>AED</option><option>JPY</option></select></label><span class="swap-mark">→</span><label>To<select id="currency-to"><option>USD</option><option>INR</option><option>EUR</option><option>GBP</option><option>AED</option><option>JPY</option></select></label><button class="secondary-btn" type="submit">Convert</button></form>
+        <p class="conversion-result" id="conversion-result" aria-live="polite">Enter an amount and choose currencies.</p>
+      </div>
+    </section>
+
+    <section class="section compare-section" id="compare">
+      <div class="section-heading"><div><p class="eyebrow">CHOOSE YOUR NEXT STOP</p><h2>Compare destinations</h2><p class="section-subtitle">Compare weather and basic destination details side by side.</p></div></div>
+      <form id="compare-form" class="compare-form panel"><label>First destination<input id="compare-one" placeholder="e.g. Bengaluru" required></label><span class="compare-vs">VS</span><label>Second destination<input id="compare-two" placeholder="e.g. Jaipur" required></label><button class="primary-btn" type="submit">Compare <span>→</span></button></form>
+      <div id="compare-results" class="compare-results"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">✦</span> TripWise</a><p>Explore thoughtfully. Travel your way.</p><span>Places: OpenStreetMap · Images: Wikimedia Commons / Unsplash · Weather: Open-Meteo · Rates: Frankfurter</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
